@@ -1,0 +1,132 @@
+/* ========================
+   Sidebar Navigation
+   ======================== */
+
+.sidebar {
+  @apply fixed left-0 top-0 bottom-0 z-40
+         bg-gray-900
+         flex flex-col;
+}
+
+/* Logo */
+.sidebar__header {
+  @apply flex items-center gap-3 px-4 h-16 border-b border-white/10;
+}
+
+.sidebar__logo {
+  @apply w-9 h-9 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl
+         flex items-center justify-center flex-shrink-0 shadow-sm shadow-indigo-500/20;
+}
+
+.sidebar__logo-icon {
+  @apply w-5 h-5 text-white;
+}
+
+.sidebar__brand {
+  @apply font-bold text-lg text-white whitespace-nowrap;
+}
+
+/* Navigation */
+.sidebar__nav {
+  @apply flex-1 py-4 px-3 space-y-6 overflow-y-auto;
+}
+
+.sidebar__section-label {
+  @apply px-3 mb-2 text-[10px] font-semibold uppercase tracking-widest text-gray-500;
+}
+
+.sidebar__section-divider {
+  @apply border-t border-white/10 pt-4;
+}
+
+.sidebar__nav-group {
+  @apply space-y-1;
+}
+
+.sidebar__nav-item {
+  @apply w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+         transition-all duration-200 relative;
+}
+
+.sidebar__nav-item--active {
+  @apply bg-white/15 text-white;
+}
+
+.sidebar__nav-item--inactive {
+  @apply text-gray-400 hover:bg-white/10 hover:text-white;
+}
+
+.sidebar__nav-item-bg {
+  @apply absolute inset-0 bg-white/15 rounded-xl;
+}
+
+.sidebar__nav-icon-wrapper {
+  @apply relative z-10 flex-shrink-0;
+}
+
+.sidebar__nav-icon {
+  @apply w-5 h-5;
+}
+
+.sidebar__active-dot {
+  @apply absolute -right-1 top-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-indigo-400 rounded-full;
+}
+
+.sidebar__nav-label {
+  @apply relative z-10 whitespace-nowrap;
+}
+
+/* Bottom */
+.sidebar__bottom {
+  @apply px-3 pb-3 space-y-1 border-t border-white/10 pt-3;
+}
+
+.sidebar__collapse-btn {
+  @apply w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm
+         text-gray-500 hover:bg-white/10 hover:text-gray-300 transition-colors;
+}
+
+.sidebar__collapse-btn--centered {
+  @apply justify-center;
+}
+
+.sidebar__collapse-icon {
+  @apply w-4 h-4 flex-shrink-0;
+}
+
+.sidebar__collapse-text {
+  @apply whitespace-nowrap;
+}
+
+/* Mobile overlay sidebar */
+.sidebar-overlay {
+  @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-30 lg:hidden;
+}
+
+.sidebar--mobile {
+  @apply fixed left-0 top-0 bottom-0 z-40 w-64
+         bg-gray-900
+         flex flex-col lg:hidden;
+}
+
+/* Mobile: smaller sidebar header */
+@media (max-width: 639px) {
+  .sidebar__header {
+    @apply h-14 gap-2 px-3;
+  }
+  .sidebar__logo {
+    @apply w-8 h-8;
+  }
+  .sidebar__brand {
+    @apply text-base;
+  }
+  .sidebar__nav {
+    @apply py-3 px-2 space-y-4;
+  }
+  .sidebar__nav-item {
+    @apply gap-2 px-2.5 py-2 text-xs;
+  }
+  .sidebar__bottom {
+    @apply px-2 pb-2 pt-2;
+  }
+}

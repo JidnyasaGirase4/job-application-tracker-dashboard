@@ -1,0 +1,192 @@
+/* ========================
+   Top Navbar
+   ======================== */
+
+.navbar {
+  @apply sticky top-0 z-30 bg-white/70 dark:bg-gray-900/70 backdrop-blur-xl
+         border-b border-gray-200/60 dark:border-gray-800/60;
+}
+
+.navbar__inner {
+  @apply flex items-center justify-between h-14 sm:h-16 px-3 sm:px-4 md:px-6;
+}
+
+/* Left section */
+.navbar__left {
+  @apply flex items-center gap-2 sm:gap-3 md:gap-4 flex-1;
+}
+
+.navbar__menu-btn {
+  @apply lg:hidden p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl transition-colors;
+}
+
+.navbar__menu-icon {
+  @apply w-5 h-5;
+}
+
+.navbar__search {
+  @apply relative max-w-md w-full hidden sm:block;
+}
+
+.navbar__search-icon {
+  @apply absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4;
+}
+
+.navbar__search-input {
+  @apply w-full pl-10 pr-4 py-2 bg-gray-50 dark:bg-gray-800 border border-gray-200
+         dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-indigo-500/20
+         focus:border-indigo-500 dark:focus:border-indigo-400 outline-none
+         transition-all duration-200 text-sm placeholder:text-gray-400
+         dark:placeholder:text-gray-500;
+}
+
+/* Right section */
+.navbar__right {
+  @apply flex items-center gap-0.5 sm:gap-1 md:gap-2;
+}
+
+.navbar__icon-btn {
+  @apply p-1.5 sm:p-2 md:p-2.5 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl transition-colors;
+}
+
+.navbar__theme-icon--sun {
+  @apply w-[18px] h-[18px] text-yellow-500;
+}
+
+.navbar__theme-icon--moon {
+  @apply w-[18px] h-[18px] text-gray-500;
+}
+
+.navbar__bell-icon {
+  @apply w-[18px] h-[18px] text-gray-500;
+}
+
+.navbar__bell-dot {
+  @apply absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] bg-red-500 rounded-full
+         text-[10px] font-bold text-white flex items-center justify-center px-1;
+}
+
+/* Notification Dropdown */
+.notif-wrapper {
+  @apply relative;
+}
+
+.notif-btn {
+  @apply relative;
+}
+
+.notif-panel {
+  @apply fixed sm:absolute inset-x-0 sm:inset-x-auto sm:right-0 top-14 sm:top-full sm:mt-2
+         w-full sm:w-96 bg-white dark:bg-gray-900
+         border border-gray-200 dark:border-gray-800 sm:rounded-2xl shadow-2xl
+         overflow-hidden z-50;
+}
+
+.notif-panel__header {
+  @apply flex items-center justify-between px-5 py-3.5 border-b border-gray-100 dark:border-gray-800;
+}
+
+.notif-panel__title {
+  @apply text-sm font-semibold text-gray-900 dark:text-white;
+}
+
+.notif-panel__close {
+  @apply p-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors;
+}
+
+.notif-panel__close-icon {
+  @apply w-4 h-4 text-gray-400;
+}
+
+.notif-panel__list {
+  @apply max-h-[60vh] sm:max-h-80 overflow-y-auto;
+}
+
+.notif-panel__empty {
+  @apply flex flex-col items-center py-10 text-gray-400;
+}
+
+.notif-panel__empty-icon {
+  @apply w-8 h-8 mb-3 text-gray-300 dark:text-gray-600;
+}
+
+.notif-panel__empty p {
+  @apply text-sm font-medium text-gray-500 dark:text-gray-400;
+}
+
+.notif-panel__empty span {
+  @apply text-xs text-gray-400 mt-1;
+}
+
+.notif-item {
+  @apply flex items-start gap-3 px-5 py-3 hover:bg-gray-50 dark:hover:bg-gray-800/50
+         transition-colors cursor-default border-b border-gray-50 dark:border-gray-800/50;
+}
+
+.notif-item:last-child {
+  @apply border-b-0;
+}
+
+.notif-item__dot {
+  @apply w-2 h-2 rounded-full mt-1.5 flex-shrink-0;
+}
+
+.notif-item__dot--applied { @apply bg-blue-500; }
+.notif-item__dot--interview { @apply bg-amber-500; }
+.notif-item__dot--rejected { @apply bg-red-500; }
+.notif-item__dot--offer { @apply bg-emerald-500; }
+
+.notif-item__content {
+  @apply flex-1 min-w-0;
+}
+
+.notif-item__text {
+  @apply text-sm text-gray-700 dark:text-gray-300 leading-snug;
+}
+
+.notif-item__sub {
+  @apply text-xs text-gray-400 mt-0.5;
+}
+
+.notif-item__time {
+  @apply text-[11px] text-gray-400 whitespace-nowrap mt-0.5;
+}
+
+.notif-panel__footer {
+  @apply px-5 py-3 border-t border-gray-100 dark:border-gray-800;
+}
+
+.notif-panel__footer-btn {
+  @apply w-full text-center text-xs font-medium text-indigo-600 dark:text-indigo-400
+         hover:text-indigo-700 dark:hover:text-indigo-300 py-1 transition-colors;
+}
+
+.navbar__divider {
+  @apply w-px h-6 bg-gray-200 dark:bg-gray-700 mx-1 hidden sm:block;
+}
+
+/* User */
+.navbar__user {
+  @apply flex items-center gap-2 sm:gap-3;
+}
+
+.navbar__avatar {
+  @apply w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full
+         flex items-center justify-center text-white text-xs font-bold;
+}
+
+.navbar__email {
+  @apply hidden lg:block text-sm font-medium text-gray-700 dark:text-gray-300 leading-tight;
+}
+
+.navbar__logout-btn {
+  @apply p-1.5 sm:p-2 md:p-2.5 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-xl transition-colors;
+}
+
+.navbar__logout-icon {
+  @apply w-[18px] h-[18px] text-gray-400 transition-colors;
+}
+
+.navbar__logout-btn:hover .navbar__logout-icon {
+  @apply text-red-500;
+}

@@ -1,0 +1,184 @@
+/* ========================
+   Authentication Pages
+   ======================== */
+
+.auth-page {
+  @apply min-h-screen flex bg-gray-50 dark:bg-gray-950;
+}
+
+/* Branding Panel (Left side on desktop) */
+.auth-branding {
+  @apply hidden lg:flex flex-1 items-center justify-center p-12 relative overflow-hidden;
+}
+
+.auth-branding--login {
+  @apply bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-800;
+}
+
+.auth-branding--signup {
+  @apply bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700;
+}
+
+.auth-branding__blob {
+  @apply absolute inset-0 opacity-10;
+}
+
+.auth-branding__blob-circle--top {
+  @apply absolute top-20 left-20 w-72 h-72 bg-white rounded-full blur-3xl;
+}
+
+.auth-branding__blob-circle--bottom {
+  @apply absolute bottom-20 right-20 w-96 h-96 rounded-full blur-3xl;
+}
+
+.auth-branding__blob-circle--purple {
+  @apply bg-purple-300;
+}
+
+.auth-branding__blob-circle--teal {
+  @apply bg-teal-300;
+}
+
+.auth-branding__content {
+  @apply relative z-10 max-w-md;
+}
+
+.auth-branding__icon {
+  @apply w-14 h-14 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-8;
+}
+
+.auth-branding__icon svg {
+  @apply w-7 h-7 text-white;
+}
+
+.auth-branding__title {
+  @apply text-4xl font-bold text-white mb-4 leading-tight;
+  font-size: clamp(1.875rem, 3vw, 2.25rem);
+}
+
+.auth-branding__subtitle--login {
+  @apply text-indigo-200 text-lg leading-relaxed;
+}
+
+.auth-branding__subtitle--signup {
+  @apply text-emerald-200 text-lg leading-relaxed;
+}
+
+/* Form Panel (Right side) */
+.auth-form-panel {
+  @apply flex-1 flex items-center justify-center p-4 sm:p-6;
+}
+
+.auth-form-wrapper {
+  @apply w-full max-w-md;
+}
+
+/* Mobile auth: reduce spacing */
+@media (max-width: 639px) {
+  .auth-form-panel {
+    @apply px-4 py-6;
+  }
+  .auth-form__title {
+    @apply text-xl;
+  }
+  .auth-form__subtitle {
+    @apply text-sm mb-6;
+  }
+  .auth-form__fields {
+    @apply space-y-4;
+  }
+}
+
+.auth-mobile-logo {
+  @apply lg:hidden flex items-center gap-3 mb-10;
+}
+
+.auth-mobile-logo__icon {
+  @apply w-10 h-10 rounded-xl flex items-center justify-center;
+}
+
+.auth-mobile-logo__icon--login {
+  @apply bg-gradient-to-br from-indigo-500 to-purple-600;
+}
+
+.auth-mobile-logo__icon--signup {
+  @apply bg-gradient-to-br from-emerald-500 to-teal-600;
+}
+
+.auth-mobile-logo__icon svg {
+  @apply w-5 h-5 text-white;
+}
+
+.auth-mobile-logo__text {
+  @apply font-bold text-xl;
+}
+
+.auth-form__title {
+  @apply text-2xl font-bold text-gray-900 dark:text-white mb-2;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+.auth-form__subtitle {
+  @apply text-gray-500 dark:text-gray-400 mb-8;
+}
+
+.auth-form__error {
+  @apply bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800
+         text-red-600 dark:text-red-400 px-4 py-3 rounded-xl mb-6 text-sm;
+}
+
+.auth-form__fields {
+  @apply space-y-5;
+}
+
+.auth-form__label {
+  @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5;
+}
+
+.auth-form__input-wrapper {
+  @apply relative;
+}
+
+.auth-form__input-icon {
+  @apply absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4;
+}
+
+.auth-form__input {
+  @apply w-full pl-10 pr-4 py-2.5 bg-gray-50 dark:bg-gray-800 border border-gray-200
+         dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-indigo-500/20
+         focus:border-indigo-500 dark:focus:border-indigo-400 outline-none
+         transition-all duration-200 text-sm placeholder:text-gray-400
+         dark:placeholder:text-gray-500;
+}
+
+.auth-form__submit {
+  @apply w-full py-3 rounded-xl font-medium text-sm transition-all duration-200
+         shadow-sm disabled:opacity-50 disabled:cursor-not-allowed
+         flex items-center justify-center gap-2;
+}
+
+.auth-form__submit--login {
+  @apply bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white
+         shadow-indigo-600/20 hover:shadow-md hover:shadow-indigo-600/30;
+}
+
+.auth-form__submit--signup {
+  @apply bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white
+         shadow-emerald-600/20 hover:shadow-md hover:shadow-emerald-600/30;
+}
+
+.auth-form__spinner {
+  @apply w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin;
+}
+
+.auth-form__submit-icon {
+  @apply w-4 h-4;
+}
+
+.auth-form__footer {
+  @apply text-center text-gray-500 dark:text-gray-400 mt-8 text-sm;
+}
+
+.auth-form__footer-link {
+  @apply text-indigo-600 dark:text-indigo-400 font-semibold hover:underline;
+}

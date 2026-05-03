@@ -1,0 +1,148 @@
+/* ========================
+   UI Components
+   ======================== */
+
+/* Modal */
+.modal-backdrop {
+  @apply fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4;
+}
+
+.modal-overlay {
+  @apply absolute inset-0 bg-black/50 backdrop-blur-sm;
+}
+
+.modal-container {
+  @apply relative w-full max-w-lg bg-white dark:bg-gray-900 shadow-2xl
+         border border-gray-200 dark:border-gray-800 overflow-hidden flex flex-col
+         rounded-t-2xl sm:rounded-2xl max-h-[95vh] sm:max-h-[90vh];
+}
+
+.modal-header {
+  @apply flex items-center justify-between px-4 sm:px-5 md:px-6 py-3 sm:py-4 border-b
+         border-gray-100 dark:border-gray-800;
+}
+
+.modal-title {
+  @apply text-base sm:text-lg font-semibold text-gray-900 dark:text-white;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+}
+
+.modal-close {
+  @apply p-1.5 sm:p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl transition-colors;
+}
+
+.modal-close-icon {
+  @apply w-4 h-4 sm:w-5 sm:h-5;
+}
+
+.modal-body {
+  @apply p-4 sm:p-5 md:p-6 overflow-y-auto;
+}
+
+/* Full-screen modal on very small screens */
+@media (max-width: 639px) {
+  .modal-backdrop {
+    @apply items-stretch;
+  }
+  .modal-container {
+    @apply max-h-full h-full rounded-none;
+  }
+}
+
+/* Empty State */
+.empty-state {
+  @apply flex flex-col items-center justify-center py-10 sm:py-14 md:py-20 px-3 sm:px-4;
+}
+
+.empty-state__icon-wrapper {
+  @apply relative mb-6;
+}
+
+.empty-state__icon-bg {
+  @apply w-24 h-24 bg-indigo-50 dark:bg-indigo-950/50 rounded-3xl
+         flex items-center justify-center;
+}
+
+.empty-state__icon {
+  @apply w-10 h-10 text-indigo-400;
+}
+
+.empty-state__icon-badge {
+  @apply absolute -bottom-1 -right-1 w-8 h-8 bg-indigo-100 dark:bg-indigo-900/50
+         rounded-xl flex items-center justify-center;
+}
+
+.empty-state__icon-badge-icon {
+  @apply w-4 h-4 text-indigo-500;
+}
+
+.empty-state__title {
+  @apply text-lg sm:text-xl font-semibold text-gray-800 dark:text-gray-200 mb-2;
+  font-size: clamp(1.125rem, 1.8vw, 1.25rem);
+}
+
+.empty-state__desc {
+  @apply text-gray-500 dark:text-gray-400 text-sm mb-6 text-center max-w-sm;
+}
+
+.empty-state__btn {
+  @apply bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white
+         px-4 py-2.5 rounded-xl font-medium text-sm transition-all duration-200
+         shadow-sm shadow-indigo-600/20 hover:shadow-md hover:shadow-indigo-600/30
+         flex items-center gap-2;
+}
+
+.empty-state__btn-icon {
+  @apply w-4 h-4;
+}
+
+/* Skeleton Loaders */
+.skeleton-card {
+  @apply bg-white dark:bg-gray-900 border border-gray-200/60 dark:border-gray-800/60
+         shadow-sm rounded-xl sm:rounded-2xl p-4 sm:p-6 space-y-3 sm:space-y-4;
+}
+
+.skeleton-card__header {
+  @apply flex items-center justify-between;
+}
+
+.skeleton-bar {
+  @apply rounded-lg;
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.dark .skeleton-bar {
+  background: linear-gradient(90deg, #1f2937 25%, #374151 50%, #1f2937 75%);
+  background-size: 200% 100%;
+}
+
+.skeleton-bar--sm { @apply h-3 w-24; }
+.skeleton-bar--md { @apply h-4 w-40; }
+.skeleton-bar--lg { @apply h-8 w-16; }
+.skeleton-bar--circle { @apply h-8 w-8 rounded-full; }
+.skeleton-bar--icon { @apply h-10 w-10 rounded-xl; }
+.skeleton-bar--badge { @apply h-6 w-20 rounded-full; }
+
+.skeleton-row {
+  @apply flex items-center gap-4 p-4 border-b border-gray-100 dark:border-gray-800;
+}
+
+.skeleton-row__content {
+  @apply flex-1 space-y-2;
+}
+
+.skeleton-grid {
+  @apply grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4;
+}
+
+.skeleton-table {
+  @apply bg-white dark:bg-gray-900 border border-gray-200/60 dark:border-gray-800/60
+         shadow-sm rounded-xl sm:rounded-2xl p-4 sm:p-6 space-y-3 sm:space-y-4;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

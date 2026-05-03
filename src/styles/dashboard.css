@@ -1,0 +1,568 @@
+/* ========================
+   Dashboard Layout & Pages
+   ======================== */
+
+.dashboard {
+  @apply min-h-screen bg-gray-50 dark:bg-gray-950;
+}
+
+.dashboard__main {
+  @apply min-h-screen transition-all duration-300;
+}
+
+.dashboard__content {
+  @apply p-3 sm:p-4 md:p-6 max-w-[1400px] mx-auto;
+}
+
+.dashboard__section {
+  @apply space-y-4 sm:space-y-6;
+}
+
+/* Page Header */
+.page-header {
+  @apply flex flex-col sm:flex-row sm:items-center justify-between gap-4;
+}
+
+.page-header__title {
+  @apply text-lg sm:text-xl md:text-2xl font-bold text-gray-900 dark:text-white;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+}
+
+.page-header__subtitle {
+  @apply text-sm text-gray-500 dark:text-gray-400 mt-1;
+}
+
+.page-header__action {
+  @apply flex items-center gap-1.5 sm:gap-2 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800
+         text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl font-medium text-xs sm:text-sm
+         transition-all duration-200 shadow-sm shadow-indigo-600/20 hover:shadow-md hover:shadow-indigo-600/30;
+}
+
+.page-header__action-icon {
+  @apply w-4 h-4;
+}
+
+.page-header__action-text {
+  @apply inline;
+}
+
+/* Stat Cards */
+.stat-cards {
+  @apply grid grid-cols-1 min-[400px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 md:gap-4;
+}
+
+.stat-card {
+  @apply rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-5 cursor-default shadow-lg hover:shadow-xl
+         transition-shadow duration-300 relative overflow-hidden;
+}
+
+.stat-card__decoration-top {
+  @apply absolute -top-4 -right-4 w-20 h-20 bg-white/10 rounded-full;
+}
+
+.stat-card__decoration-bottom {
+  @apply absolute -bottom-6 -left-6 w-24 h-24 bg-white/5 rounded-full;
+}
+
+.stat-card__content {
+  @apply relative z-10;
+}
+
+.stat-card__header {
+  @apply flex items-center justify-between mb-2 sm:mb-3;
+}
+
+.stat-card__label {
+  @apply text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-white/80;
+}
+
+.stat-card__icon-wrapper {
+  @apply w-8 h-8 sm:w-9 sm:h-9 bg-white/20 backdrop-blur-sm rounded-xl
+         flex items-center justify-center transition-transform duration-200;
+}
+
+.stat-card__icon {
+  @apply w-3.5 h-3.5 sm:w-4 sm:h-4 text-white;
+}
+
+.stat-card__count {
+  @apply text-xl sm:text-2xl md:text-3xl font-bold text-white;
+  font-size: clamp(1.25rem, 2.5vw, 1.875rem);
+}
+
+.stat-card__info {
+  @apply text-xs text-white/70 mt-1;
+}
+
+/* Charts Section */
+.charts-grid {
+  @apply grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4 h-full;
+}
+
+.chart-card {
+  @apply bg-indigo-100/60 dark:bg-indigo-950/20 border border-indigo-200/70 dark:border-indigo-800/20
+         shadow-sm rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-6 flex flex-col;
+}
+
+.chart-card:nth-child(2) {
+  @apply bg-sky-100/60 dark:bg-sky-950/20 border-sky-200/70 dark:border-sky-800/20;
+}
+
+.chart-card__title {
+  @apply text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3 sm:mb-4;
+}
+
+.chart-card__legend {
+  @apply flex flex-wrap gap-3 justify-center mt-2;
+}
+
+.chart-card__legend-item {
+  @apply flex items-center gap-1.5 text-xs text-gray-600 dark:text-gray-400;
+}
+
+.chart-card__legend-dot {
+  @apply w-2.5 h-2.5 rounded-full;
+}
+
+/* Dashboard grid layout */
+.dashboard__charts-activity {
+  @apply grid grid-cols-1 xl:grid-cols-3 gap-3 sm:gap-4 md:gap-6 items-stretch;
+}
+
+.dashboard__charts-col {
+  @apply xl:col-span-2 flex flex-col;
+}
+
+/* Recent Activity */
+.activity-card {
+  @apply bg-purple-100/60 dark:bg-purple-950/20 border border-purple-200/70 dark:border-purple-800/20
+         shadow-sm rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-6 h-full flex flex-col;
+}
+
+.activity-card__header {
+  @apply flex items-center justify-between mb-3 sm:mb-5;
+}
+
+.activity-card__title {
+  @apply text-sm font-semibold text-gray-700 dark:text-gray-300;
+}
+
+.activity-card__icon {
+  @apply w-4 h-4 text-gray-400;
+}
+
+.activity-card__list {
+  @apply space-y-1 flex-1;
+}
+
+.activity-item {
+  @apply flex items-center gap-3 p-2.5 sm:p-3 rounded-xl hover:bg-gray-50
+         dark:hover:bg-gray-800/50 transition-colors;
+}
+
+.activity-item__icon-wrapper {
+  @apply w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center
+         flex-shrink-0 transition-transform;
+}
+
+.activity-item__icon {
+  @apply w-3.5 h-3.5 sm:w-4 sm:h-4;
+}
+
+.activity-item__content {
+  @apply flex-1 min-w-0;
+}
+
+.activity-item__text {
+  @apply text-xs sm:text-sm text-gray-700 dark:text-gray-300;
+}
+
+.activity-item__action {
+  @apply font-medium;
+}
+
+.activity-item__company {
+  @apply font-semibold text-gray-900 dark:text-white;
+}
+
+.activity-item__role {
+  @apply text-xs text-gray-400;
+}
+
+.activity-item__time {
+  @apply text-xs text-gray-400 whitespace-nowrap hidden sm:block;
+}
+
+/* Page placeholders (Saved, Calendar, Help) */
+.placeholder-card {
+  @apply bg-sky-100/50 dark:bg-sky-950/20 border border-sky-200/70 dark:border-sky-800/20
+         shadow-sm rounded-xl sm:rounded-2xl p-4 sm:p-6 md:p-8;
+}
+
+.placeholder-content {
+  @apply flex flex-col items-center text-center py-6 sm:py-8 md:py-10;
+}
+
+.placeholder-icon-wrapper {
+  @apply w-16 h-16 rounded-2xl flex items-center justify-center mb-4;
+}
+
+.placeholder-icon-wrapper--amber {
+  @apply bg-amber-50 dark:bg-amber-950/30;
+}
+
+.placeholder-icon-wrapper--sky {
+  @apply bg-sky-50 dark:bg-sky-950/30;
+}
+
+.placeholder-icon {
+  @apply w-7 h-7;
+}
+
+.placeholder-icon--amber {
+  @apply text-amber-500;
+}
+
+.placeholder-icon--sky {
+  @apply text-sky-500;
+}
+
+.placeholder-title {
+  @apply text-lg font-semibold text-gray-800 dark:text-gray-200 mb-2;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+}
+
+.placeholder-desc {
+  @apply text-sm text-gray-500 dark:text-gray-400 max-w-sm;
+}
+
+/* Saved Jobs */
+.saved-jobs-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+}
+
+.saved-job-card {
+  @apply bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700
+         shadow-sm rounded-2xl p-5 flex flex-col gap-4 hover:shadow-md transition-shadow;
+}
+
+.saved-job-card__header {
+  @apply flex items-start justify-between;
+}
+
+.saved-job-card__company-info {
+  @apply flex items-center gap-3;
+}
+
+.saved-job-card__avatar {
+  @apply w-11 h-11 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400
+         font-bold text-lg flex items-center justify-center flex-shrink-0;
+}
+
+.saved-job-card__company {
+  @apply text-base font-semibold text-gray-900 dark:text-white;
+}
+
+.saved-job-card__role {
+  @apply text-sm text-gray-500 dark:text-gray-400;
+}
+
+.saved-job-card__bookmark {
+  @apply w-5 h-5 text-amber-500 fill-amber-500 flex-shrink-0 mt-1;
+}
+
+.saved-job-card__details {
+  @apply flex flex-wrap gap-3;
+}
+
+.saved-job-card__detail {
+  @apply flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400;
+}
+
+.saved-job-card__detail-icon {
+  @apply w-3.5 h-3.5;
+}
+
+.saved-job-card__skills {
+  @apply flex flex-wrap gap-1.5;
+}
+
+.saved-job-card__skill-tag {
+  @apply text-xs px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/30
+         text-indigo-600 dark:text-indigo-400 font-medium;
+}
+
+.saved-job-card__footer {
+  @apply flex items-center justify-between pt-3 border-t border-gray-100 dark:border-gray-800;
+}
+
+.saved-job-card__source {
+  @apply text-xs text-gray-400 dark:text-gray-500;
+}
+
+.saved-job-card__apply-btn {
+  @apply flex items-center gap-1.5 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700
+         px-4 py-2 rounded-lg transition-colors;
+}
+
+/* Calendar interview items */
+.calendar-list {
+  @apply mt-6 w-full max-w-md space-y-3;
+}
+
+.calendar-item {
+  @apply flex items-center gap-3 p-3 bg-sky-50 dark:bg-sky-950/30 rounded-xl text-left;
+}
+
+.calendar-item__dot {
+  @apply w-2 h-2 bg-sky-500 rounded-full flex-shrink-0;
+}
+
+.calendar-item__content {
+  @apply flex-1 min-w-0;
+}
+
+.calendar-item__company {
+  @apply text-sm font-medium text-gray-900 dark:text-white truncate;
+}
+
+.calendar-item__role {
+  @apply text-xs text-gray-500;
+}
+
+.calendar-item__date {
+  @apply text-xs text-gray-400;
+}
+
+/* Help cards */
+.help-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 gap-4;
+}
+
+.help-card {
+  @apply border shadow-sm rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6
+         hover:shadow-md transition-shadow cursor-pointer;
+}
+
+.help-card:nth-child(1) {
+  @apply bg-rose-100/60 dark:bg-rose-950/20 border-rose-200/70 dark:border-rose-800/20;
+}
+
+.help-card:nth-child(2) {
+  @apply bg-amber-100/60 dark:bg-amber-950/20 border-amber-200/70 dark:border-amber-800/20;
+}
+
+.help-card:nth-child(3) {
+  @apply bg-emerald-100/60 dark:bg-emerald-950/20 border-emerald-200/70 dark:border-emerald-800/20;
+}
+
+.help-card:nth-child(4) {
+  background-color: rgb(244 252 88 / 44%);
+  border-color: rgb(220 230 60 / 50%);
+}
+
+.dark .help-card:nth-child(4) {
+  background-color: rgb(244 252 88 / 10%);
+  border-color: rgb(220 230 60 / 15%);
+}
+
+.help-card__emoji {
+  @apply text-3xl mb-3 block;
+}
+
+.help-card__title {
+  @apply text-base font-semibold text-gray-800 dark:text-gray-200 mb-1
+         transition-colors;
+}
+
+.help-card__desc {
+  @apply text-sm text-gray-500 dark:text-gray-400;
+}
+
+/* Settings */
+.settings-card {
+  @apply bg-violet-100/50 dark:bg-violet-950/20 border border-violet-200/70 dark:border-violet-800/20
+         shadow-sm rounded-xl sm:rounded-2xl p-4 sm:p-5 md:p-6;
+}
+
+.settings-card__title {
+  @apply text-sm font-semibold text-gray-700 dark:text-gray-300 mb-4;
+}
+
+.settings-card__text {
+  @apply text-sm text-gray-500 dark:text-gray-400;
+}
+
+.settings-card__email {
+  @apply font-medium text-gray-900 dark:text-white;
+}
+
+/* Candidate Profile Card */
+.candidate-card {
+  @apply bg-white dark:bg-gray-900 border border-gray-200/60 dark:border-gray-800/60
+         shadow-sm rounded-2xl overflow-hidden;
+}
+
+.candidate-card__banner {
+  @apply h-20 sm:h-28 bg-gradient-to-r from-indigo-500 via-purple-500;
+  --tw-gradient-to: rgb(123 39 141);
+}
+
+.candidate-card__body {
+  @apply flex flex-col sm:flex-row items-center sm:items-end gap-3 sm:gap-4 px-4 sm:px-6 -mt-8 sm:-mt-8 pb-3 sm:pb-4;
+}
+
+.candidate-card__avatar {
+  @apply w-16 h-16 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600
+         flex items-center justify-center border-[3px] sm:border-4 border-white dark:border-gray-900
+         shadow-lg flex-shrink-0;
+}
+
+.candidate-card__avatar-text {
+  @apply text-2xl font-bold text-white;
+}
+
+.candidate-card__info {
+  @apply text-center sm:text-left pt-2 sm:pt-0 sm:pb-1;
+}
+
+.candidate-card__name {
+  @apply text-lg sm:text-xl font-bold text-gray-900 dark:text-white;
+  font-size: clamp(1.125rem, 1.8vw, 1.25rem);
+}
+
+.candidate-card__role {
+  @apply text-sm text-indigo-600 dark:text-indigo-400 font-medium;
+}
+
+.candidate-card__details {
+  @apply grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 px-4 sm:px-6 py-4 sm:py-5 border-t border-gray-100 dark:border-gray-800;
+}
+
+.candidate-detail {
+  @apply flex items-center gap-3;
+}
+
+.candidate-detail__icon {
+  @apply w-5 h-5 text-gray-400;
+}
+
+.candidate-detail__label {
+  @apply text-[11px] uppercase tracking-wider font-semibold text-gray-400;
+}
+
+.candidate-detail__value {
+  @apply text-sm text-gray-800 dark:text-gray-200 font-medium;
+}
+
+.candidate-card__skills {
+  @apply px-4 sm:px-6 py-4 sm:py-5 border-t border-gray-100 dark:border-gray-800;
+}
+
+.candidate-card__skills-title {
+  @apply text-[11px] uppercase tracking-wider font-semibold text-gray-400 mb-3;
+}
+
+.candidate-card__skills-list {
+  @apply flex flex-wrap gap-2;
+}
+
+.candidate-card__skill-tag {
+  @apply px-3 py-1.5 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400
+         rounded-lg text-xs font-medium;
+}
+
+/* Candidate Stats */
+.candidate-stats {
+  @apply grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4;
+}
+
+.candidate-stats__item {
+  @apply border shadow-sm rounded-xl sm:rounded-2xl p-3 sm:p-5 text-center;
+}
+
+.candidate-stats__item:nth-child(1) {
+  @apply bg-indigo-100/60 dark:bg-indigo-950/20 border-indigo-200/70 dark:border-indigo-800/20;
+}
+
+.candidate-stats__item:nth-child(2) {
+  @apply bg-amber-100/60 dark:bg-amber-950/20 border-amber-200/70 dark:border-amber-800/20;
+}
+
+.candidate-stats__item:nth-child(3) {
+  @apply bg-emerald-100/60 dark:bg-emerald-950/20 border-emerald-200/70 dark:border-emerald-800/20;
+}
+
+.candidate-stats__item:nth-child(4) {
+  @apply bg-sky-100/60 dark:bg-sky-950/20 border-sky-200/70 dark:border-sky-800/20;
+}
+
+.candidate-stats__number {
+  @apply text-xl sm:text-2xl font-bold text-gray-900 dark:text-white;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+.candidate-stats__label {
+  @apply text-xs text-gray-500 dark:text-gray-400 mt-1 font-medium;
+}
+
+/* Applications table area */
+.applications__table-wrapper {
+  @apply mt-4 sm:mt-6;
+}
+
+/* ========================
+   Analytics Page
+   ======================== */
+.analytics {
+  @apply space-y-4 sm:space-y-6;
+}
+
+.analytics__metrics {
+  @apply grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 md:gap-4;
+}
+
+.analytics__timeline-card {
+  @apply w-full;
+}
+
+.analytics__breakdown-row {
+  @apply grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4;
+}
+
+.analytics__companies {
+  @apply w-full;
+}
+
+.analytics__company-list {
+  @apply space-y-3 mt-2;
+}
+
+.analytics__company-item {
+  @apply flex items-center gap-3;
+}
+
+.analytics__company-rank {
+  @apply w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400
+         text-xs font-bold flex items-center justify-center flex-shrink-0;
+}
+
+.analytics__company-info {
+  @apply flex-1 min-w-0;
+}
+
+.analytics__company-name {
+  @apply text-sm font-medium text-gray-700 dark:text-gray-300 block truncate;
+}
+
+.analytics__company-bar-bg {
+  @apply mt-1 h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden;
+}
+
+.analytics__company-bar {
+  @apply h-full bg-indigo-500 rounded-full;
+}
+
+.analytics__company-count {
+  @apply text-sm font-semibold text-gray-600 dark:text-gray-400 flex-shrink-0;
+}
