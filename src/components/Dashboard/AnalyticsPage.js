@@ -6,13 +6,6 @@ import {
 } from "recharts";
 import { FiTrendingUp, FiClock, FiTarget, FiPercent } from "react-icons/fi";
 
-const COLORS = {
-  Applied: "#3b82f6",
-  Interview: "#f59e0b",
-  Offer: "#10b981",
-  Rejected: "#ef4444",
-};
-
 const SOURCE_COLORS = ["#6366f1", "#06b6d4", "#f59e0b", "#10b981", "#ef4444", "#ec4899"];
 
 const CustomTooltip = ({ active, payload, label }) => {
