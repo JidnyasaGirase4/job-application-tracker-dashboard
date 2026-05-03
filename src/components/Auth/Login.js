@@ -20,7 +20,19 @@ export default function Login() {
       await login(email, password);
       navigate("/");
     } catch (err) {
-      setError("Invalid credentials. Please try again.");
+      const code = err?.code || "";
+      const map = {
+        "auth/invalid-email": "That email address is not valid.",
+        "auth/user-not-found": "No account found with that email. Try signing up.",
+        "auth/wrong-password": "Incorrect password. Please try again.",
+        "auth/invalid-credential": "Incorrect email or password.",
+        "auth/too-many-requests": "Too many attempts. Try again later or reset your password.",
+        "auth/user-disabled": "This account has been disabled.",
+        "auth/network-request-failed": "Network error. Check your internet connection.",
+        "auth/invalid-api-key": "Firebase is not configured (missing API key).",
+        "auth/configuration-not-found": "Email/Password sign-in is not enabled in Firebase.",
+      };
+      setError(map[code] || `Sign in failed: ${code || err?.message || "Unknown error"}`);
     }
     setLoading(false);
   }

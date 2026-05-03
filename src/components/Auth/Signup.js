@@ -24,7 +24,17 @@ export default function Signup() {
       await signup(email, password);
       navigate("/");
     } catch (err) {
-      setError("Failed to create account. Email may already be in use.");
+      const code = err?.code || "";
+      const map = {
+        "auth/email-already-in-use": "An account with this email already exists.",
+        "auth/invalid-email": "That email address is not valid.",
+        "auth/weak-password": "Password is too weak. Use at least 6 characters.",
+        "auth/operation-not-allowed": "Email/Password sign-up is disabled in Firebase.",
+        "auth/network-request-failed": "Network error. Check your internet connection.",
+        "auth/invalid-api-key": "Firebase is not configured (missing API key).",
+        "auth/configuration-not-found": "Email/Password sign-in is not enabled in Firebase.",
+      };
+      setError(map[code] || `Sign up failed: ${code || err?.message || "Unknown error"}`);
     }
     setLoading(false);
   }
